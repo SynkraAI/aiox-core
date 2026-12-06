@@ -591,7 +591,7 @@ const emergencyConfig = {
 
 ### Documentación
 - [Guía de Seguridad OWASP](https://owasp.org/www-project-top-ten/)
-- [Mejores Prácticas de Seguridad de Node.js](https://nodejs.org/en/docs/guides/security/)
+- [Mejores Prácticas de Seguridad de Node.js](https://nodejs.org/en/learn/getting-started/security-best-practices/)
 - [Guía de Seguridad de Express](https://expressjs.com/en/advanced/best-practice-security.html)
 
 ### Herramientas
