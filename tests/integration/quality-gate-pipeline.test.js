@@ -29,7 +29,8 @@ describe('Quality Gate Pipeline Integration', () => {
         },
         layer2: {
           enabled: true,
-          coderabbit: { enabled: true },
+          // 'native': layer2.runCommand is mocked below; skip the host WSL probe.
+          coderabbit: { enabled: true, installation_mode: 'native' },
           quinn: { enabled: true },
         },
         layer3: {
@@ -166,7 +167,7 @@ describe('Quality Gate Pipeline Integration', () => {
     it('should aggregate results from all layers', async () => {
       const manager = new QualityGateManager({
         layer1: { enabled: true },
-        layer2: { enabled: true },
+        layer2: { enabled: true, coderabbit: { enabled: true, installation_mode: 'native' } },
         layer3: { enabled: true, requireSignoff: false },
       });
 
@@ -210,7 +211,7 @@ describe('Quality Gate Pipeline Integration', () => {
     it('should return exit code 0 on success', async () => {
       const manager = new QualityGateManager({
         layer1: { enabled: true },
-        layer2: { enabled: true },
+        layer2: { enabled: true, coderabbit: { enabled: true, installation_mode: 'native' } },
         layer3: { enabled: true, requireSignoff: false },
       });
 
@@ -321,7 +322,7 @@ describe('Smoke Tests', () => {
   it('QGM-03: Layer 2 should pass with no CRITICAL issues', async () => {
     const layer = new Layer2PRAutomation({
       enabled: true,
-      coderabbit: { enabled: true, blockOn: ['CRITICAL'] },
+      coderabbit: { enabled: true, installation_mode: 'native', blockOn: ['CRITICAL'] },
     });
     layer.runCommand = jest.fn().mockResolvedValue({
       exitCode: 0,
@@ -338,7 +339,7 @@ describe('Smoke Tests', () => {
   it('QGM-04: Full pipeline should run all layers', async () => {
     const manager = new QualityGateManager({
       layer1: { enabled: true },
-      layer2: { enabled: true },
+      layer2: { enabled: true, coderabbit: { enabled: true, installation_mode: 'native' } },
       layer3: { enabled: true, requireSignoff: false },
     });
 
@@ -357,7 +358,7 @@ describe('Smoke Tests', () => {
   it('QGM-05: Pipeline should stop on Layer 1 failure', async () => {
     const manager = new QualityGateManager({
       layer1: { enabled: true, failFast: true },
-      layer2: { enabled: true },
+      layer2: { enabled: true, coderabbit: { enabled: true, installation_mode: 'native' } },
     });
 
     manager.layers.layer1.runCommand = jest.fn().mockResolvedValue({
@@ -373,7 +374,7 @@ describe('Smoke Tests', () => {
   it('QGM-06: Should run only specified layer', async () => {
     const manager = new QualityGateManager({
       layer1: { enabled: true },
-      layer2: { enabled: true },
+      layer2: { enabled: true, coderabbit: { enabled: true, installation_mode: 'native' } },
       layer3: { enabled: true },
     });
 
@@ -389,7 +390,7 @@ describe('Smoke Tests', () => {
   it('QGM-10: Should return correct exit codes', async () => {
     const manager = new QualityGateManager({
       layer1: { enabled: true },
-      layer2: { enabled: true },
+      layer2: { enabled: true, coderabbit: { enabled: true, installation_mode: 'native' } },
       layer3: { enabled: true, requireSignoff: false },
     });
 

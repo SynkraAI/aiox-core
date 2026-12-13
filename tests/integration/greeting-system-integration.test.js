@@ -201,8 +201,12 @@ describeIntegration('Unified Greeting System Integration', () => {
   });
 });
 
-// Run tests if called directly
-if (require.main === module) {
+// Run tests if called directly. The `typeof jest` check is required because
+// Jest loads each test file as its own main module (require.main === module
+// is true under Jest); without it this standalone runner would execute
+// in-process during the Jest run and its process.exit() would kill the
+// Jest worker, surfacing as a crash attributed to an unrelated suite.
+if (require.main === module && typeof jest === 'undefined') {
   console.log('Running Greeting System Integration Tests...\n');
   console.log('This requires the full AIOX environment.\n');
   
