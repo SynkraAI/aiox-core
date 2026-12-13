@@ -14,6 +14,10 @@ describe('Layer2PRAutomation', () => {
       enabled: true,
       coderabbit: {
         enabled: true,
+        // runCommand is mocked in this suite; 'native' skips the host WSL
+        // probe (run 49070356743: windows-latest has no WSL distro and the
+        // probe threw before the mock was ever called).
+        installation_mode: 'native',
         blockOn: ['CRITICAL'],
         warnOn: ['HIGH'],
       },
