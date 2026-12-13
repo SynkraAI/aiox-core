@@ -98,6 +98,30 @@ function loadJson(filePath) {
   }
 }
 
+const RENAME_RETRY_CODES = new Set(['EPERM', 'EBUSY', 'EACCES']);
+
+/**
+ * Rename with bounded retry. On Windows, antivirus/indexers can transiently
+ * lock the destination and make renameSync fail with EPERM/EBUSY/EACCES even
+ * though the temp file was written successfully (observed as a cross-platform
+ * CI flake with no data loss). Retries briefly; other errors surface at once.
+ * @param {string} tempPath
+ * @param {string} filePath
+ * @returns {void}
+ */
+function renameWithRetry(tempPath, filePath) {
+  const maxAttempts = 10;
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      fs.renameSync(tempPath, filePath);
+      return;
+    } catch (err) {
+      if (!RENAME_RETRY_CODES.has(err && err.code) || attempt >= maxAttempts) throw err;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 25 * attempt);
+    }
+  }
+}
+
 /**
  * @param {string} filePath
  * @param {object} data
@@ -110,9 +134,13 @@ function saveJson(filePath, data) {
   const tempPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
   try {
     fs.writeFileSync(tempPath, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
-    fs.renameSync(tempPath, filePath);
+    renameWithRetry(tempPath, filePath);
   } finally {
-    if (fs.existsSync(tempPath)) fs.unlinkSync(tempPath);
+    try {
+      if (fs.existsSync(tempPath)) fs.unlinkSync(tempPath);
+    } catch {
+      // Best-effort cleanup: a locked temp file must not mask the real result.
+    }
   }
 }
 

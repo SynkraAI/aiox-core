@@ -1173,9 +1173,9 @@ files:
     type: core
     size: 4035
   - path: core/sdc/progress.js
-    hash: sha256:8546bd67424d1e095b98a71718d6df3af8bd01886b6e59392fa0ba48f9261a36
+    hash: sha256:d4369539fa3fbc82ce2bde41f5df4fc709e137cbbcb56712b0ce2a51fd59711a
     type: core
-    size: 6260
+    size: 7221
   - path: core/sdc/story-meta.js
     hash: sha256:3e4d4bd70b5d05a18e0ce31d685bef8541a141c0eb3ef6726c0b9b6f24ec131c
     type: core
