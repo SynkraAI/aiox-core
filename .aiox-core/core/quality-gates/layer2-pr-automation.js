@@ -128,7 +128,8 @@ class Layer2PRAutomation extends BaseLayer {
               'CodeRabbit CLI requires WSL on Windows hosts. Install WSL via ' +
                 '`wsl --install` (https://learn.microsoft.com/windows/wsl/install), ' +
                 'then install the CodeRabbit CLI inside the WSL distribution. ' +
-                'See docs/guides/installation-troubleshooting.md Issue 10. ' +
+                'See .aiox-core/core/quality-gates/quality-gate-config.yaml ' +
+                '(coderabbit.installation_mode, Issue #731). ' +
                 'To bypass this check, set coderabbit.installation_mode=\'native\' in your config.',
             );
           }

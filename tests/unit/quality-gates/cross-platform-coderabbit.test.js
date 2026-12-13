@@ -176,7 +176,7 @@ describe('Cross-platform CodeRabbit invocation (Issue #731)', () => {
       expect(result.pass).toBe(false);
       expect(result.error).toMatch(/CodeRabbit CLI requires WSL/);
       expect(result.error).toMatch(/wsl --install/);
-      expect(result.error).toMatch(/installation-troubleshooting/);
+      expect(result.error).toMatch(/quality-gate-config/);
     });
 
     it('surfaces a clear error when WSL is installed but has no distribution (exit != 0)', async () => {

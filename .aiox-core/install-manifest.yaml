@@ -1097,9 +1097,9 @@ files:
     type: core
     size: 9393
   - path: core/quality-gates/layer2-pr-automation.js
-    hash: sha256:40a7b03d6294c79741e9313ae91a8d6a30797dca1df4e3ca406edfe2911b4322
+    hash: sha256:a7e5c5d543f332d8aade351e5e9f2c709e82f93d3b414ac43d14753b97f6ce60
     type: core
-    size: 12213
+    size: 12279
   - path: core/quality-gates/layer3-human-review.js
     hash: sha256:9bf79d5adfddae55d7dddfda777cd2775aa76f82204ddd0f660f6edbd093b16b
     type: core
